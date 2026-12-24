@@ -1,0 +1,36 @@
+# Default text handling
+* text=auto eol=lf
+
+# Unity text & YAML files
+*.cs diff=csharp text
+*.shader text
+*.hlsl text
+*.cginc text
+*.json text
+*.xml text
+*.unity text
+*.prefab text
+*.mat text
+*.meta text
+*.asset text
+*.controller text
+*.anim text
+*.uxml text
+*.uss text
+
+# Binary assets (tracked normally, no line-ending conversion or text diffs)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.tga binary
+*.psd binary
+*.fbx binary
+*.obj binary
+*.blend binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.mp4 binary
+*.ttf binary
+*.otf binary
+*.dll binary
