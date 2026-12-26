@@ -11,7 +11,7 @@ namespace Console
         {
             Name = "Clear";
             Command = "clear";
-            Description = "Erase console text";
+            Description = "Erases console text";
             Help = "Use this command w/o arguments to erase console text";
             AddCommandToConsole();
         }

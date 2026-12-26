@@ -69,6 +69,7 @@ namespace Console
             QuitCommand.CreateCommand();
             CubeCommand.CreateCommand();
             ClearCommand.CreateCommand();
+            HelpCommand.CreateCommand();
         }
 
         public static void AddCommandsToConsole(string name, ConsoleCommand command)
@@ -99,7 +100,7 @@ namespace Console
                 }
             }
         }
-        private void AddMessageToConsole(string msg)
+        public void AddMessageToConsole(string msg)
         {
             _consoleText.text += msg + "\n";
         }
@@ -123,14 +124,22 @@ namespace Console
             // Check if '-help' was passed
             if (args.Contains("-help"))
             {
-                AddMessageToConsole("--------------------------------------");
-                AddMessageToConsole(COMMANDS[_input[0]].Description);
-                AddMessageToConsole("--------------------------------------");
-                AddMessageToConsole(COMMANDS[_input[0]].Help);
+                GetHelpOnCommand(_input[0]);
                 return;
             }
 
             COMMANDS[_input[0]].RunCommand(args.ToArray());
+        }
+        public void GetHelpOnCommand(string command, bool showCommandName = false)
+        {
+            if (showCommandName)
+            {
+                AddMessageToConsole(COMMANDS[command].Name);
+            }
+            AddMessageToConsole("--------------------------------------");
+            AddMessageToConsole(COMMANDS[command].Description);
+            AddMessageToConsole("--------------------------------------");
+            AddMessageToConsole(COMMANDS[command].Help);
         }
     }
 }
