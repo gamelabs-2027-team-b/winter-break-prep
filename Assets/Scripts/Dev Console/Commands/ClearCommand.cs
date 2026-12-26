@@ -17,12 +17,12 @@ namespace Console
         }
         public override void RunCommand(string[] args)
         {
-            if(args != null && args.Length > 0)
+            if (args != null && args.Length > 0)
             {
                 Debug.LogWarning("Wrong amount of arguments");
                 return;
             }
-            DeveloperConsole.INSTANCE.ClearConsole();
+            DeveloperConsole.Instance.ClearConsole();
             Debug.Log("Console Cleared");
         }
 

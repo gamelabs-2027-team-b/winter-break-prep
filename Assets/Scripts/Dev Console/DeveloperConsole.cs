@@ -26,8 +26,8 @@ namespace Console
     }
     public class DeveloperConsole : MonoBehaviour
     {
-        public static DeveloperConsole INSTANCE { get; private set; }
-        public static Dictionary<string, ConsoleCommand> COMMANDS { get; private set; }
+        public static DeveloperConsole Instance { get; private set; }
+        public static Dictionary<string, ConsoleCommand> Commands { get; private set; }
 
         [Header("UI Components")]
         [SerializeField] Canvas _consoleCanvas;
@@ -38,9 +38,9 @@ namespace Console
 
         void Awake()
         {
-            if (INSTANCE != null) return;
-            INSTANCE = this;
-            COMMANDS = new();
+            if (Instance != null) return;
+            Instance = this;
+            Commands = new();
         }
 
         void Start()
@@ -74,9 +74,9 @@ namespace Console
 
         public static void AddCommandsToConsole(string name, ConsoleCommand command)
         {
-            if (!COMMANDS.ContainsKey(name))
+            if (!Commands.ContainsKey(name))
             {
-                COMMANDS.Add(name, command);
+                Commands.Add(name, command);
             }
         }
         void Update()
@@ -112,7 +112,7 @@ namespace Console
         {
             string[] _input = input[..^1].Split(' '); // remove last value because it will be an enter press
 
-            if (_input.Length == 0 || _input == null || !COMMANDS.ContainsKey(_input[0]))
+            if (_input.Length == 0 || _input == null || !Commands.ContainsKey(_input[0]))
             {
                 Debug.LogWarning("Command not reconized.");
                 return;
@@ -128,18 +128,18 @@ namespace Console
                 return;
             }
 
-            COMMANDS[_input[0]].RunCommand(args.ToArray());
+            Commands[_input[0]].RunCommand(args.ToArray());
         }
         public void GetHelpOnCommand(string command, bool showCommandName = false)
         {
             if (showCommandName)
             {
-                AddMessageToConsole(COMMANDS[command].Name);
+                AddMessageToConsole(Commands[command].Name);
             }
             AddMessageToConsole("--------------------------------------");
-            AddMessageToConsole(COMMANDS[command].Description);
+            AddMessageToConsole(Commands[command].Description);
             AddMessageToConsole("--------------------------------------");
-            AddMessageToConsole(COMMANDS[command].Help);
+            AddMessageToConsole(Commands[command].Help);
         }
     }
 }

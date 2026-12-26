@@ -17,12 +17,12 @@ namespace Console
         }
         public override void RunCommand(string[] args)
         {
-            DeveloperConsole.INSTANCE.AddMessageToConsole("====================");
-            foreach (var command in DeveloperConsole.COMMANDS)
+            DeveloperConsole.Instance.AddMessageToConsole("====================");
+            foreach (var command in DeveloperConsole.Commands)
             {
-                if(command.Key.Equals(this.Command)) continue;
+                if (command.Key.Equals(this.Command)) continue;
 
-                DeveloperConsole.INSTANCE.GetHelpOnCommand(command.Key,true);
+                DeveloperConsole.Instance.GetHelpOnCommand(command.Key, true);
             }
         }
 
