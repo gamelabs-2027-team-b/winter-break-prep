@@ -1,0 +1,113 @@
+using System.Collections.Generic;
+using TMPro;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+namespace Console
+{
+    public abstract class ConsoleCommand
+    {
+        public abstract string Name { get; protected set; }
+        public abstract string Command { get; protected set; }
+        public abstract string Description { get; protected set; } // If we do a command help, to know what the command does
+        public abstract string Help { get; protected set; }
+
+        public void AddCommandToConsole()
+        {
+            string addMessage = " command has been added to the console.";
+
+            DeveloperConsole.AddCommandsToConsole(this.Command, this);
+            DeveloperConsole.AddStaticMessageToConsole(this.Name + addMessage);
+        }
+        public abstract void RunCommand();
+
+    }
+    public class DeveloperConsole : MonoBehaviour
+    {
+        public static DeveloperConsole INSTANCE { get; private set; }
+        public static Dictionary<string, ConsoleCommand> COMMANDS { get; private set; }
+
+        [Header("UI Components")]
+        [SerializeField] Canvas _consoleCanvas;
+        [SerializeField] TMP_Text _consoleText;
+        [SerializeField] TMP_Text _inputText;
+        [SerializeField] TMP_InputField _consoleInput;
+
+
+        void Awake()
+        {
+            if (INSTANCE != null) return;
+            INSTANCE = this;
+            COMMANDS = new();
+        }
+
+        void Start()
+        {
+            _consoleCanvas.gameObject.SetActive(false);
+            CreateCommands();
+        }
+        private void CreateCommands()
+        {
+            QuitCommand commandQuit = QuitCommand.CreateCommand();
+        }
+
+        public static void AddCommandsToConsole(string name, ConsoleCommand command)
+        {
+            if (!COMMANDS.ContainsKey(name))
+            {
+                COMMANDS.Add(name, command);
+            }
+        }
+        void Update()
+        {
+            // Change this later for a proper input command
+            if (Keyboard.current.backquoteKey.wasPressedThisFrame)
+            {
+                _consoleCanvas.gameObject.SetActive(!_consoleCanvas.gameObject.activeInHierarchy);
+            }
+            // Should do this with events tbh
+            if (_consoleCanvas.gameObject.activeInHierarchy)
+            {
+                if (Keyboard.current.enterKey.wasPressedThisFrame)
+                {
+                    if (_inputText.text != "")
+                    {
+                        AddMessageToConsole(_inputText.text);
+                        ParseInput(_inputText.text);
+                    }
+                }
+            }
+        }
+        private void AddMessageToConsole(string msg)
+        {
+            _consoleText.text += msg + "\n";
+        }
+        /// <summary>
+        /// Allows any other object to add a message to the console.
+        /// </summary>
+        /// <param name="msg"> Message input for console </param>
+        public static void AddStaticMessageToConsole(string msg)
+        {
+            DeveloperConsole.INSTANCE._consoleText.text += msg + "\n";
+        }
+
+        private void ParseInput(string input)
+        {
+            string[] _input = input[..^1].Split(null); // remove last value because it will be an enter press
+
+            if (_input.Length == 0 || _input == null)
+            {
+                AddMessageToConsole("Command not reconized.");
+                return;
+            }
+            if (!COMMANDS.ContainsKey(_input[0]))
+            {
+                AddMessageToConsole("Command not reconized.");
+                return;
+            }
+            COMMANDS[_input[0]].RunCommand();
+        }
+    }
+}
