@@ -3,6 +3,7 @@ using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Linq;
 using UnityEngine.UI;
 
 namespace Console
@@ -13,15 +14,14 @@ namespace Console
         public abstract string Command { get; protected set; }
         public abstract string Description { get; protected set; } // If we do a command help, to know what the command does
         public abstract string Help { get; protected set; }
-
         public void AddCommandToConsole()
         {
             string addMessage = " command has been added to the console.";
 
             DeveloperConsole.AddCommandsToConsole(this.Command, this);
-            DeveloperConsole.AddStaticMessageToConsole(this.Name + addMessage);
+            Debug.Log(this.Name + addMessage);
         }
-        public abstract void RunCommand();
+        public abstract void RunCommand(string[] args);
 
     }
     public class DeveloperConsole : MonoBehaviour
@@ -48,9 +48,27 @@ namespace Console
             _consoleCanvas.gameObject.SetActive(false);
             CreateCommands();
         }
+        private void OnEnable()
+        {
+            Application.logMessageReceived += HandleLog;
+        }
+        private void OnDisable()
+        {
+            Application.logMessageReceived -= HandleLog;
+        }
+        private void HandleLog(string logMessage, string stackTrace, LogType type)
+        {
+            string message = $"[{type.ToString()}] {logMessage}";
+            AddMessageToConsole(message);
+        }
+        /// <summary>
+        /// Instantiation of all commands available for DeveloperConsole
+        /// </summary>
         private void CreateCommands()
         {
-            QuitCommand commandQuit = QuitCommand.CreateCommand();
+            QuitCommand.CreateCommand();
+            CubeCommand.CreateCommand();
+            ClearCommand.CreateCommand();
         }
 
         public static void AddCommandsToConsole(string name, ConsoleCommand command)
@@ -76,6 +94,7 @@ namespace Console
                     {
                         AddMessageToConsole(_inputText.text);
                         ParseInput(_inputText.text);
+                        _consoleInput.text = "";
                     }
                 }
             }
@@ -84,30 +103,34 @@ namespace Console
         {
             _consoleText.text += msg + "\n";
         }
-        /// <summary>
-        /// Allows any other object to add a message to the console.
-        /// </summary>
-        /// <param name="msg"> Message input for console </param>
-        public static void AddStaticMessageToConsole(string msg)
+        public void ClearConsole()
         {
-            DeveloperConsole.INSTANCE._consoleText.text += msg + "\n";
+            _consoleText.text = "";
         }
-
         private void ParseInput(string input)
         {
-            string[] _input = input[..^1].Split(null); // remove last value because it will be an enter press
+            string[] _input = input[..^1].Split(' '); // remove last value because it will be an enter press
 
-            if (_input.Length == 0 || _input == null)
+            if (_input.Length == 0 || _input == null || !COMMANDS.ContainsKey(_input[0]))
             {
-                AddMessageToConsole("Command not reconized.");
+                Debug.LogWarning("Command not reconized.");
                 return;
             }
-            if (!COMMANDS.ContainsKey(_input[0]))
+
+            List<string> args = _input.ToList();
+            args.RemoveAt(0);
+
+            // Check if '-help' was passed
+            if (args.Contains("-help"))
             {
-                AddMessageToConsole("Command not reconized.");
+                AddMessageToConsole("--------------------------------------");
+                AddMessageToConsole(COMMANDS[_input[0]].Description);
+                AddMessageToConsole("--------------------------------------");
+                AddMessageToConsole(COMMANDS[_input[0]].Help);
                 return;
             }
-            COMMANDS[_input[0]].RunCommand();
+
+            COMMANDS[_input[0]].RunCommand(args.ToArray());
         }
     }
 }

@@ -16,10 +16,16 @@ namespace Console
             Help = "Use this command w/o arguments to quit application";
             AddCommandToConsole();
         }
-        public override void RunCommand()
+        public override void RunCommand(string[] args)
         {
+
+            if (args != null && args.Length > 0)
+            {
+                Debug.LogWarning("Wrong amount of arguments");
+                return;
+            }
             Debug.Log("Quit App");
-            //Application.Quit();
+            Application.Quit();
         }
 
         public static QuitCommand CreateCommand()
