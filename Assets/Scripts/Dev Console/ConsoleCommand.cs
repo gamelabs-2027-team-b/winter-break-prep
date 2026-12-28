@@ -25,6 +25,7 @@ namespace Console
     {
         public abstract Dictionary<string, float> Arguments { get; protected set; }
         protected abstract void SetDefaultArgs();
+        protected abstract void RunCommandWithArgs();
         protected bool ReadArguments(string[] args)
         {
             if (args.Length > Arguments.Count)
@@ -44,14 +45,14 @@ namespace Console
                 string argName = argSplit[0][1..]; // Remove the '-' from the argument
                 if (!Arguments.ContainsKey(argName))
                 {
-                    Debug.LogWarning($"Argument \" {argSplit[0]} \"Not recognized");
+                    Debug.LogWarning($"Argument \" {argName} \"Not recognized");
                     return false;
                 }
                 Arguments[argName] = float.Parse(argSplit[1]);
             }
             return true;
         }
-        protected abstract void RunCommandWithArgs();
+
         public override void RunCommand(string[] args)
         {
             SetDefaultArgs();
