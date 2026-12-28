@@ -8,22 +8,7 @@ using UnityEngine.UI;
 
 namespace Console
 {
-    public abstract class ConsoleCommand
-    {
-        public abstract string Name { get; protected set; }
-        public abstract string Command { get; protected set; }
-        public abstract string Description { get; protected set; } // If we do a command help, to know what the command does
-        public abstract string Help { get; protected set; }
-        public void AddCommandToConsole()
-        {
-            string addMessage = " command has been added to the console.";
-
-            DeveloperConsole.AddCommandsToConsole(this.Command, this);
-            Debug.Log(this.Name + addMessage);
-        }
-        public abstract void RunCommand(string[] args);
-
-    }
+    
     public class DeveloperConsole : MonoBehaviour
     {
         public static DeveloperConsole Instance { get; private set; }
