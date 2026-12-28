@@ -130,6 +130,11 @@ namespace Console
 
             Commands[_input[0]].RunCommand(args.ToArray());
         }
+        /// <summary>
+        /// A direct way of passing the arg -help for a given function.
+        /// </summary>
+        /// <param name="command"></param>
+        /// <param name="showCommandName"> Optional parameter, in case you want to show on console which function was called </param>
         public void GetHelpOnCommand(string command, bool showCommandName = false)
         {
             if (showCommandName)
