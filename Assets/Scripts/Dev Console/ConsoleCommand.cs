@@ -30,8 +30,8 @@ namespace Console
         {
             if (args.Length > Arguments.Count)
             {
-                Debug.Log(args.Length);
                 Debug.LogWarning("Wrong number of inputs");
+                return false;
             }
             for (int i = 0; i < args.Length; i++)
             {
