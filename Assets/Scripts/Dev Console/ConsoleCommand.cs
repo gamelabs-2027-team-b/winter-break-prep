@@ -23,7 +23,7 @@ namespace Console
     }
     public abstract class ConsoleCommandWithArguments : ConsoleCommand
     {
-        public abstract Dictionary<string, float> Arguments { get; protected set; }
+        public abstract Dictionary<string, string> Arguments { get; protected set; }
         protected abstract void SetDefaultArgs();
         protected abstract void RunCommandWithArgs();
         protected bool ReadArguments(string[] args)
@@ -48,7 +48,7 @@ namespace Console
                     Debug.LogWarning($"Argument \" {argName} \"Not recognized");
                     return false;
                 }
-                Arguments[argName] = float.Parse(argSplit[1]);
+                Arguments[argName] = argSplit[1];
             }
             return true;
         }

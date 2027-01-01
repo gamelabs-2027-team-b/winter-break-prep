@@ -9,7 +9,7 @@ namespace Console
         public override string Command { get; protected set; }
         public override string Description { get; protected set; }
         public override string Help { get; protected set; }
-        public override Dictionary<string, float> Arguments { get; protected set; }
+        public override Dictionary<string, string> Arguments { get; protected set; }
 
         public CubeCommand()
         {
@@ -38,9 +38,9 @@ namespace Console
         {
             Arguments = new()
             {
-                { "x", 0 },
-                { "y", 0 },
-                { "z", 0 }
+                { "x", "0" },
+                { "y", "0" },
+                { "z", "0" }
             };
         }
     }
