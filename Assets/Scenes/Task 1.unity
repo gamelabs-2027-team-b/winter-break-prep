@@ -247,7 +247,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5217503dfeeada046936fcf814fc5037, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBar
-  _targetHealth: {fileID: 0}
+  _targetHealth: {fileID: 2109371875}
   _mainFill: {fileID: 136704649}
   _chipFill: {fileID: 1385275654}
   _chipDelay: 0.35
@@ -1288,7 +1288,7 @@ GameObject:
   - component: {fileID: 2109371874}
   - component: {fileID: 2109371875}
   m_Layer: 0
-  m_Name: PlayerHealth
+  m_Name: Player1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

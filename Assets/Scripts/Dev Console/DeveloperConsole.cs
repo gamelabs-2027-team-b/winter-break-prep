@@ -5,11 +5,12 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Linq;
 using UnityEngine.UI;
+using Unity.Scripting.LifecycleManagement;
 
 namespace Console
 {
-    
-    public class DeveloperConsole : MonoBehaviour
+    [AutoStaticsCleanup]
+    public partial class DeveloperConsole : MonoBehaviour
     {
         public static DeveloperConsole Instance { get; private set; }
         public static Dictionary<string, ConsoleCommand> Commands { get; private set; }
@@ -55,6 +56,8 @@ namespace Console
             CubeCommand.CreateCommand();
             ClearCommand.CreateCommand();
             HelpCommand.CreateCommand();
+            PlayerDamageCommand.CreateCommand();
+            PlayerHealCommand.CreateCommand();
         }
 
         public static void AddCommandsToConsole(string name, ConsoleCommand command)
