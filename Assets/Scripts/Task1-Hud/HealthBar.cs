@@ -34,19 +34,24 @@ public class HealthBar : MonoBehaviour
         KillActiveTweens();
     }
 
+    public void Start()
+    {
+        if (_targetHealth != null)
+        {
+            // Set initial hp appearance
+            float initialRatio = _targetHealth.CurrentHealth / _targetHealth.MaxHealth;
+            _mainFill.fillAmount = initialRatio;
+            _chipFill.fillAmount = initialRatio;
+        }
+    }
+
     /// <summary>
     /// Observer pattern: Subscribes the UI's HandleHealthChanged behavior to the PlayerHealth.cs script.
-    /// Syncs the initial health's appearance. 
     /// </summary>
     /// <param name="playerHealth">PlayerHealth reference that will </param>
     private void Subscribe(PlayerHealth playerHealth)
     {
         playerHealth.OnHealthChanged += HandleHealthChanged;
-
-        // Set initial hp appearance
-        float initialRatio = playerHealth.CurrentHealth / playerHealth.MaxHealth;
-        _mainFill.fillAmount = initialRatio;
-        _chipFill.fillAmount = initialRatio;
     }
 
     private void Unsubscribe()
