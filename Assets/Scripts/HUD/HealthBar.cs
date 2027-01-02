@@ -22,10 +22,7 @@ public class HealthBar : MonoBehaviour
 
     private void OnEnable()
     {
-        if (_targetHealth != null)
-        {
-            Subscribe(_targetHealth);
-        }
+        Subscribe(_targetHealth);
     }
 
     private void OnDisable()
@@ -46,24 +43,7 @@ public class HealthBar : MonoBehaviour
     }
 
     /// <summary>
-    /// Observer pattern: Subscribes the UI's HandleHealthChanged behavior to the PlayerHealth.cs script.
-    /// </summary>
-    /// <param name="playerHealth">PlayerHealth reference that will </param>
-    private void Subscribe(PlayerHealth playerHealth)
-    {
-        playerHealth.OnHealthChanged += HandleHealthChanged;
-    }
-
-    private void Unsubscribe()
-    {
-        if (_targetHealth != null)
-        {
-            _targetHealth.OnHealthChanged -= HandleHealthChanged;
-        }
-    }
-
-    /// <summary>
-    /// Health bar's UI behavior for when hp is modified.
+    /// Health bar's smooth fill in/out UI behavior for when hp is modified.
     /// </summary>
     /// <param name="current">Current HP value</param>
     /// <param name="max">Maximum HP value</param>
@@ -88,6 +68,24 @@ public class HealthBar : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Observer pattern: Subscribes the UI's HandleHealthChanged behavior to the PlayerHealth.cs script.
+    /// </summary>
+    /// <param name="playerHealth">PlayerHealth reference</param>
+    private void Subscribe(PlayerHealth playerHealth)
+    {
+        if (_targetHealth != null)
+        {
+            playerHealth.OnHealthChanged += HandleHealthChanged;
+        }
+    }
+    private void Unsubscribe()
+    {
+        if (_targetHealth != null)
+        {
+            _targetHealth.OnHealthChanged -= HandleHealthChanged;
+        }
+    }
     private void KillActiveTweens()
     {
         _chipTween?.Kill();
