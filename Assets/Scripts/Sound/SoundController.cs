@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using Unity.Scripting.LifecycleManagement;
 
 public enum SoundType
 {
@@ -11,8 +12,8 @@ public enum SoundType
 }
 
 [RequireComponent(typeof(AudioSource)), ExecuteInEditMode]
-
-public class SoundController : MonoBehaviour
+[AutoStaticsCleanup]
+public partial class SoundController : MonoBehaviour
 {
     [SerializeField] private SoundList[] _soundList;
     private static SoundController _instance;
