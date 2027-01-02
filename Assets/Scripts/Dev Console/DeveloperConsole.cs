@@ -133,6 +133,7 @@ namespace Console
             AddMessageToConsole(Commands[command].Description);
             AddMessageToConsole("--------------------------------------");
             AddMessageToConsole(Commands[command].Help);
+            AddMessageToConsole("--------------------------------------");
         }
     }
 }
